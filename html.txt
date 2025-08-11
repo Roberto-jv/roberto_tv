@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Centro de Entretenimiento y Seguridad - Roberto TV</title>
+<style>
+  /* Fondo degradado animado */
+  body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, #121212, #1f1f1f, #121212, #0f2027);
+      background-size: 400% 400%;
+      animation: gradientBG 30s ease infinite;
+      color: #ffffff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+  }
+  @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+  }
+
+  header {
+      background-color: rgba(31,31,31,0.85);
+      padding: 20px 20px 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+  }
+  header > div {
+      flex: 0 0 auto;
+      text-align: center;
+  }
+  h1 {
+      color: #00eaff;
+      font-size: 32px;
+      margin: 0 0 6px 0;
+  }
+  p {
+      margin: 4px 0 12px 0;
+      font-size: 16px;
+  }
+  .btn, .boton {
+      display: inline-block;
+      margin: 12px;
+      padding: 15px 30px;
+      font-size: 18px;
+      color: white;
+      background-color: #28a745;
+      border: none;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: 0.3s;
+      cursor: pointer;
+  }
+  .btn.azul, .boton.azul {
+      background-color: #17a2b8;
+  }
+  .btn:hover, .boton:hover {
+      background-color: #218838;
+  }
+  .btn.azul:hover, .boton.azul:hover {
+      background-color: #117a8b;
+  }
+  .footer {
+      background-color: rgba(31,31,31,0.85);
+      color: #bbb;
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+      text-align: center;
+      font-size: 14px;
+  }
+  .footer a {
+      color: #00eaff;
+      text-decoration: none;
+      margin: 0 5px;
+  }
+  .footer a:hover {
+      color: #fff;
+  }
+  .content {
+      padding: 40px 15px 80px;
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto;
+  }
+  .content .btn {
+      background-color: #28a745;
+      color: white;
+      border: none;
+  }
+  .content .btn.azul {
+      background-color: #17a2b8;
+  }
+  .content .btn:hover {
+      background-color: #218838;
+  }
+  .content .btn.azul:hover {
+      background-color: #117a8b;
+  }
+  .search-container {
+      margin: 20px auto 40px;
+      text-align: center;
+  }
+  .search-container input[type="text"], input[type="number"] {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #00eaff;
+      outline: none;
+      background-color: #1f1f1f;
+      color: white;
+      margin-bottom: 10px;
+      width: 60%;
+      max-width: 400px;
+  }
+  .search-container button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 5px;
+      background-color: #00eaff;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+  }
+  .search-container button:hover {
+      background-color: #00a8cc;
+      color: white;
+  }
+  #reloj {
+      color:#00eaff;
+      font-weight: 600;
+      margin-top: 6px;
+      font-size: 18px;
+  }
+  #recordatorio {
+      color:#ff4444;
+      font-weight: 700;
+      margin-top: 6px;
+      font-size: 18px;
+  }
+  /* Formulario pequeño en header */
+  #formRecordatorio {
+      display: grid;
+      grid-template-columns: 80px 80px auto 90px;
+      gap: 6px;
+      align-items: center;
+      flex: 0 0 auto;
+      margin: 0;
+  }
+  #formRecordatorio input[type="number"],
+  #formRecordatorio input[type="text"] {
+      padding: 6px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #00eaff;
+      background:#1f1f1f;
+      color: white;
+      text-align: center;
+  }
+  #formRecordatorio input[type="text"] {
+      text-align: left;
+  }
+  #formRecordatorio button {
+      padding: 8px 12px;
+      font-size: 14px;
+      border-radius: 8px;
+      margin-left: 4px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+  }
+  #formRecordatorio button:hover {
+      background-color: #218838;
+  }
+  #listaRecordatorios {
+      margin-top: 20px;
+      text-align: left;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #00eaff;
+      font-weight: 600;
+      cursor: default;
+  }
+  #listaRecordatorios li {
+      margin-bottom: 8px;
+      cursor: pointer;
+  }
+  #listaRecordatorios li:hover {
+      color: #ff4444;
+      text-decoration: underline;
+  }
+  /* Ajustes para reloj analógico para que se vea bien */
+  #relojAnalogico {
+      display: block;
+      margin: 0 auto 10px;
+      background: transparent;
+  }
+  /* Responsive tweaks */
+  @media (max-width: 600px) {
+      #formRecordatorio {
+          grid-template-columns: 1fr 1fr 2fr 1fr;
+          gap: 4px;
+      }
+      .content .btn {
+          font-size: 16px;
+          padding: 12px 20px;
+          margin: 8px 6px;
+      }
+      .search-container input[type="text"] {
+          width: 90%;
+      }
+  }
+</style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>📺 Roberto TV: Cine, Series y Más</h1>
+        <p>Disfruta del mejor contenido gratis y directo con solo un clic.</p>
+        <canvas id="relojAnalogico" width="120" height="120"></canvas>
+        <div id="reloj"></div>
+        <div id="recordatorio"></div>
+    </div>
+    <form id="formRecordatorio" title="Agrega un recordatorio">
+        <input type="number" id="dia" min="1" max="31" placeholder="Día" required />
+        <input type="number" id="mes" min="1" max="12" placeholder="Mes" required />
+        <input type="text" id="mensaje" placeholder="Mensaje" required />
+        <button type="submit">Agregar</button>
+    </form>
+</header>
+
+<div class="content">
+    <h2>🎬 Accede a tu Entretenimiento Favorito</h2>
+    <p>Haz clic en cualquiera de los botones para ver las mejores películas, series y más.</p>
+    <div class="search-container">
+        <form action="https://www.google.com/search" method="get" target="_blank" style="margin-bottom: 12px;">
+            <input type="text" name="q" placeholder="🔍 Buscar en Google..." required />
+            <button type="submit">Buscar</button>
+        </form>
+    </div>
+
+    <!-- Enlaces personalizados -->
+    <a class="btn" href="https://w3vn.cuevana.pro/" target="_blank">🎬 Cuevana PRO</a>
+    <a class="btn" href="https://repelisplus.lat/" target="_blank">📺 RepelisPlus LAT</a>
+    <a class="btn" href="https://ww3.pelisplushd.to/" target="_blank">🍿 PelisPlusHD TO</a>
+    <a class="btn" href="https://www.pelisplushd.do/" target="_blank">🎬 PelisPlusHD DO</a>
+    <a class="btn" href="https://pluto.tv/latam/live-tv" target="_blank">📡 Pluto TV LATAM</a>
+    <a class="btn" href="https://www.nmas.com.mx/en-vivo/?canal=noticieros" target="_blank">📰 N+ en Vivo</a>
+    <a class="btn" href="https://play.mercadolibre.com.mx/" target="_blank">📱 ML Play</a>
+    <a class="btn" href="https://www.youtube.com/" target="_blank">▶️ YouTube</a>
+    <a class="btn" href="https://cnv.mp3youtube.cc/enLXy" target="_blank">🎧 MP3 Downloader</a>
+    <a class="btn" href="https://www.capcut.com/my-edit?start_tab=video" target="_blank">🎞️ CapCut Edits</a>
+    <a class="btn" href="https://aiapp-es.vidnoz.com/video/index.html?slide=video" target="_blank">🧠 Vidnoz AI Video</a>
+    <a class="btn" href="https://app.pixverse.ai/onboard" target="_blank">🌌 Pixverse AI</a>
+    <a class="btn" href="https://storyteller.mootion.com/auth/login" target="_blank">📚 Mootion Storyteller</a>
+    <a class="btn" href="https://ai.invideo.io/signup" target="_blank">🎥 InVideo AI</a>
+    <a class="btn" href="https://chatgpt.com/" target="_blank">🤖 ChatGPT</a>
+    <a class="btn" href="https://www.cetesdirecto.com/SSOSVD_wls/" target="_blank">💰 CetesDirecto</a>
+    <a class="btn azul" href="extensiones.html" target="_blank">🛡️ Extensiones de Seguridad</a>
+
+    <section style="margin-top: 50px;">
+      <h3 style="color:#00eaff;">📌 Recordatorios guardados (haz clic para borrar)</h3>
+      <ul id="listaRecordatorios"></ul>
+
+
+
+
+<section style="margin-top:40px; color:#00eaff; max-width:560px; margin-left:auto; margin-right:auto;">
+  <h3>🎶 Lista de reproducción YouTube</h3>
+  <div style="position:relative;">
+    <iframe id="player" width="560" height="315"
+      src="https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1"
+      frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+    
+    <div style="margin-top:8px; display:flex; justify-content:center; gap:12px;">
+      <button id="prevBtn" class="btn azul" style="padding: 8px 20px;">⏮️ Anterior</button>
+      <button id="playPauseBtn" class="btn azul" style="padding: 8px 20px;">▶️ Reproducir</button>
+      <button id="nextBtn" class="btn azul" style="padding: 8px 20px;">⏭️ Siguiente</button>
+    </div>
+  </div>
+  
+  <ul id="playlist" style="list-style:none; padding:0; margin-top:20px; max-height: 180px; overflow-y: auto; border: 1px solid #00eaff; border-radius: 8px;">
+    <!-- Lista dinámica -->
+  </ul>
+
+  <div style="margin-top:15px; display:flex; gap:10px;">
+    <input type="text" id="videoInput" placeholder="Pega enlace o ID YouTube" 
+           style="flex:1; padding:8px; border-radius:6px; border:1px solid #00eaff; background:#1f1f1f; color:white;" />
+    <button id="addVideoBtn" class="btn" style="padding:8px 20px;">Agregar</button>
+  </div>
+</section>
+
+<script>
+  let videos = ['dQw4w9WgXcQ']; // Empieza con Rick Astley, cambia como quieras
+  let currentIndex = 0;
+  const player = document.getElementById('player');
+  const playlist = document.getElementById('playlist');
+  const videoInput = document.getElementById('videoInput');
+  const addVideoBtn = document.getElementById('addVideoBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+
+  // Control de reproducción simple (sin la API de YouTube para no complicar)
+  let isPlaying = false;
+
+  function loadVideo(index) {
+    currentIndex = index;
+    player.src = `https://www.youtube.com/embed/${videos[index]}?autoplay=1&enablejsapi=1`;
+    highlightCurrent();
+    isPlaying = true;
+    playPauseBtn.textContent = '⏸️ Pausar';
+  }
+
+  function highlightCurrent() {
+    [...playlist.children].forEach((li, i) => {
+      li.style.backgroundColor = i === currentIndex ? '#117a8b' : 'transparent';
+    });
+  }
+
+  function renderPlaylist() {
+    playlist.innerHTML = '';
+    videos.forEach((id, index) => {
+      const li = document.createElement('li');
+      li.textContent = `Video ${index + 1}: https://youtu.be/${id}`;
+      li.style.cursor = 'pointer';
+      li.style.padding = '8px 12px';
+      li.style.color = '#00eaff';
+      li.style.borderBottom = '1px solid #00eaff';
+      li.addEventListener('click', () => loadVideo(index));
+      playlist.appendChild(li);
+    });
+    highlightCurrent();
+  }
+
+  function extractYouTubeID(url) {
+    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+    const match = url.match(regExp);
+    if (match && match[2].length == 11) return match[2];
+    if(url.length == 11) return url;
+    return null;
+  }
+
+  addVideoBtn.addEventListener('click', () => {
+    const input = videoInput.value.trim();
+    const id = extractYouTubeID(input);
+    if (id && !videos.includes(id)) {
+      videos.push(id);
+      renderPlaylist();
+      videoInput.value = '';
+    } else {
+      alert('Enlace o ID inválido o ya agregado.');
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if(currentIndex > 0) loadVideo(currentIndex - 1);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if(currentIndex < videos.length -1) loadVideo(currentIndex + 1);
+  });
+
+  playPauseBtn.addEventListener('click', () => {
+    // Aquí solo simulamos cambio de texto porque sin API no controlamos iframe directamente
+    if(isPlaying){
+      // Para simplificar no pausamos el video, solo cambiamos el botón
+      isPlaying = false;
+      playPauseBtn.textContent = '▶️ Reproducir';
+    } else {
+      // Carga video actual (auto play)
+      loadVideo(currentIndex);
+    }
+  });
+
+  // Auto play siguiente cuando termina el video (sin API completa, usamos evento postMessage)
+  window.addEventListener('message', (event) => {
+    if(typeof event.data === 'string' && event.data.indexOf('ended') !== -1) {
+      if(currentIndex < videos.length - 1) {
+        loadVideo(currentIndex + 1);
+      } else {
+        isPlaying = false;
+        playPauseBtn.textContent = '▶️ Reproducir';
+      }
+    }
+  });
+
+  // Render inicial
+  renderPlaylist();
+  loadVideo(currentIndex);
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </section>
+
+
+
+
+
+
+
+</div>
+
+<footer class="footer">
+    <p>© 2025 Roberto TV | Todos los derechos reservados | <a href="https://www.example.com">Política de Privacidad</a></p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Reloj analógico
+    const canvas = document.getElementById("relojAnalogico");
+    const ctx = canvas.getContext("2d");
+    const radius = canvas.height / 2;
+    ctx.translate(radius, radius);
+
+    function drawClock() {
+        drawFace(ctx, radius);
+        drawNumbers(ctx, radius);
+        drawTime(ctx, radius);
+    }
+
+    function drawFace(ctx, radius) {
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.95, 0, 2 * Math.PI);
+        ctx.fillStyle = "rgba(18,18,18,0.9)";
+        ctx.fill();
+
+        ctx.strokeStyle = "#00eaff";
+        ctx.lineWidth = radius * 0.07;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.07, 0, 2 * Math.PI);
+        ctx.fillStyle = "#00eaff";
+        ctx.fill();
+    }
+
+    function drawNumbers(ctx, radius) {
+        ctx.font = radius * 0.15 + "px 'Segoe UI', sans-serif";
+        ctx.fillStyle = "#00eaff";
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "center";
+
+        for (let num = 1; num <= 12; num++) {
+            const ang = num * Math.PI / 6;
+            ctx.rotate(ang);
+            ctx.translate(0, -radius * 0.82);
+            ctx.rotate(-ang);
+            ctx.fillText(num.toString(), 0, 0);
+            ctx.rotate(ang);
+            ctx.translate(0, radius * 0.82);
+            ctx.rotate(-ang);
+        }
+    }
+
+    function drawHand(ctx, pos, length, width, color) {
+        ctx.beginPath();
+        ctx.lineWidth = width;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = color;
+        ctx.moveTo(0, 0);
+        ctx.rotate(pos);
+        ctx.lineTo(0, -length);
+        ctx.stroke();
+        ctx.rotate(-pos);
+    }
+
+    function drawTime(ctx, radius) {
+        const now = new Date();
+        const hour = now.getHours() % 12;
+        const minute = now.getMinutes();
+        const second = now.getSeconds();
+
+        const hourPos = (hour * Math.PI / 6) + (minute * Math.PI / (6 * 60)) + (second * Math.PI / (360 * 60));
+        const minutePos = (minute * Math.PI / 30) + (second * Math.PI / (30 * 60));
+        const secondPos = second * Math.PI / 30;
+
+        drawHand(ctx, hourPos, radius * 0.5, radius * 0.07, "#28a745");
+        drawHand(ctx, minutePos, radius * 0.75, radius * 0.05, "#00eaff");
+        drawHand(ctx, secondPos, radius * 0.85, radius * 0.02, "#ff4444");
+    }
+
+    setInterval(() => {
+        ctx.clearRect(-radius, -radius, canvas.width, canvas.height);
+        drawClock();
+    }, 1000);
+
+    drawClock();
+
+    // Reloj digital con fecha
+    function actualizarReloj() {
+        const ahora = new Date();
+        const opcionesFecha = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const fecha = ahora.toLocaleDateString('es-ES', opcionesFecha);
+        const hora = ahora.toLocaleTimeString('es-ES', { hour12: false });
+        document.getElementById('reloj').textContent = `${fecha} | ${hora}`;
+    }
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+
+    // Audio beep sencillo
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    function playBeep(duration = 500, frequency = 440, volume = 0.5) {
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+
+        oscillator.type = 'sine';
+        oscillator.frequency.value = frequency;
+        gainNode.gain.value = volume;
+
+        oscillator.start();
+        setTimeout(() => oscillator.stop(), duration);
+    }
+
+    // Manejo de recordatorios en localStorage
+    const keyLS = "recordatoriosRobertoTV";
+
+    function cargarRecordatorios() {
+        const data = localStorage.getItem(keyLS);
+        if (data) return JSON.parse(data);
+        return [];
+    }
+
+    function guardarRecordatorios(lista) {
+        localStorage.setItem(keyLS, JSON.stringify(lista));
+    }
+
+    function mostrarRecordatorios() {
+        const lista = cargarRecordatorios();
+        const ul = document.getElementById('listaRecordatorios');
+        ul.innerHTML = '';
+        lista.forEach((r, index) => {
+            const li = document.createElement('li');
+            li.textContent = `${r.dia}/${r.mes} - ${r.mensaje}`;
+            li.title = "Haz clic para borrar este recordatorio";
+            li.onclick = () => {
+                if(confirm(`¿Eliminar el recordatorio: "${r.mensaje}"?`)) {
+                    eliminarRecordatorio(index);
+                }
+            };
+            ul.appendChild(li);
+        });
+    }
+
+    function agregarRecordatorio(dia, mes, mensaje) {
+        const lista = cargarRecordatorios();
+        lista.push({ dia, mes, mensaje });
+        guardarRecordatorios(lista);
+        mostrarRecordatorios();
+    }
+
+    function eliminarRecordatorio(index) {
+        const lista = cargarRecordatorios();
+        lista.splice(index, 1);
+        guardarRecordatorios(lista);
+        mostrarRecordatorios();
+    }
+
+    // Variable para evitar beeps repetidos en el mismo día
+    let recordatorioMostrado = false;
+
+    function checarRecordatorio() {
+        const ahora = new Date();
+        const dia = ahora.getDate();
+        const mes = ahora.getMonth() + 1;
+        const lista = cargarRecordatorios();
+        const div = document.getElementById('recordatorio');
+
+        const recordatorioHoy = lista.find(r => r.dia === dia && r.mes === mes);
+
+        if (recordatorioHoy) {
+            if (!recordatorioMostrado) {
+                div.textContent = recordatorioHoy.mensaje;
+                playBeep();
+                recordatorioMostrado = true;
+            }
+        } else {
+            div.textContent = "";
+            recordatorioMostrado = false;
+        }
+    }
+
+    // Eventos formulario
+    document.getElementById('formRecordatorio').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dia = parseInt(document.getElementById('dia').value);
+        const mes = parseInt(document.getElementById('mes').value);
+        const mensaje = document.getElementById('mensaje').value.trim();
+
+        if (dia < 1 || dia > 31 || mes < 1 || mes > 12 || mensaje === '') {
+            alert("Por favor, ingresa una fecha válida y mensaje.");
+            return;
+        }
+
+        agregarRecordatorio(dia, mes, mensaje);
+        e.target.reset();
+    });
+
+    mostrarRecordatorios();
+    checarRecordatorio();
+    setInterval(checarRecordatorio, 60000);
+});
+</script>
+
+</body>
+</html>
